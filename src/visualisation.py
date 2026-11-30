@@ -6,7 +6,7 @@ class Visualisation:
     def __init__(self) -> None:
         self.df = pd.read_json("../data/simulated-prod-users.json")
 
-    def loginsGraph(self, average) -> None:
+    def loginsGraph(self, average, median) -> None:
         self.df["Logins Count"] = self.df["Logins Count"].fillna(0).astype(int)
 
         plt.figure(figsize=(16, 8))
@@ -16,7 +16,8 @@ class Visualisation:
             x="Logins Count",
         )
 
-        ax.axhline(average, color="red", linestyle="--", linewidth=2, label=f"Mean Count: {average:.1f}",)
+        ax.axhline(average, color="red", linestyle="--", linewidth=4, label=f"Mean Count: {average:.1f}",)
+        ax.axhline(median, color="blue", linestyle="--", linewidth=2, label=f"Median Count: {median:.1f}",)
 
         ax.tick_params(axis="x", labelsize=7)
         
