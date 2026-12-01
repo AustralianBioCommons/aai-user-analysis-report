@@ -19,6 +19,12 @@ class Visualisation:
         ax.axhline(average, color="red", linestyle="--", linewidth=4, label=f"Mean Count: {average:.1f}",)
         ax.axhline(median, color="blue", linestyle="--", linewidth=2, label=f"Median Count: {median:.1f}",)
 
+        x_centers = [patch.get_x() + patch.get_width() / 2 for patch in ax.patches]
+        heights = [patch.get_height() for patch in ax.patches]
+
+        # 3. Overlay the frequency curve
+        ax.plot(x_centers, heights, color='red', marker='.', linewidth=1, label='Frequency Curve')
+
         ax.tick_params(axis="x", labelsize=7)
         
         ax.set_title("User Login Frequency", fontsize=36, fontweight="bold")
