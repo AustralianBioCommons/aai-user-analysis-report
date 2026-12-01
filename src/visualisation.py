@@ -3,8 +3,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 class Visualisation:
-    def __init__(self) -> None:
-        self.df = pd.read_json("../data/simulated-prod-users.json")
+    def __init__(self, df) -> None:
+        self.df = df.copy()
 
     def loginsGraph(self, average, median) -> None:
         self.df["Logins Count"] = self.df["Logins Count"].fillna(0).astype(int)
