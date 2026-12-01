@@ -23,6 +23,7 @@ class Visualisation:
         x_centers = [patch.get_x() + patch.get_width() / 2 for patch in ax.patches]
         heights = [patch.get_height() for patch in ax.patches]
 
+        # 3. Overlay the frequency curve
         ax.plot(x_centers, heights, color='black', marker='.', linewidth=1, label='Frequency Curve')
 
         ax.tick_params(axis="x", labelsize=7)
