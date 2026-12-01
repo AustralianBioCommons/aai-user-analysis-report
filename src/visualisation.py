@@ -1,6 +1,7 @@
 import seaborn as sns
 import pandas as pd
 import matplotlib.pyplot as plt
+import numpy as np
 
 class Visualisation:
     def __init__(self) -> None:
@@ -33,4 +34,18 @@ class Visualisation:
 
         ax.legend()
         
+        plt.show()
+
+    def mostPopularEmails(self, popular_emails) -> None:
+        sns.set_theme(style="whitegrid")
+
+        plt.figure(figsize=(8, 6))
+        
+        ax = sns.barplot(data=popular_emails)
+        ax.set_xlabel("Email Addresses", fontsize=16, weight='bold')
+        ax.set_ylabel("Amount of Users", fontsize = 16, weight='bold')
+        ax.set_title("Top Five Email Addresses and Their User Count", fontsize=20, weight='bold')
+        
+        plt.yticks(np.arange(0, 23000, 1000))
+
         plt.show()
