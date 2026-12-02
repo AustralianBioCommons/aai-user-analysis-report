@@ -35,6 +35,12 @@ Start JupyterLab within the project's virtual environment
 uv run jupyter lab
 ```
 
+## Features
+- Calculating the central tendency amount of logins
+- Data visualisation
+- Popular email addresses
+- Enables site administrators to interpret user information efficiently
+
 ## Tools
 - Python
 - Pandas
