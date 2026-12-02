@@ -4,9 +4,11 @@
 Calculating user information from a given dataset. This information assists site administrators to understand user's interaction with the website
 
 ## Visuals
-![img.png](res/README_files/img.png)
 Number of users with a certain amount of logins. This graph also contrasts the individual from the median and mean amount of login rates on the website
+![img.png](res/README_files/login_frequency_graph.png)
 
+Displays the amount of users with the five most popular email addresses 
+![img.png](res/README_files/email_graph.png)
 ## Setup & Installation
 
 ### 1. Prerequisites
