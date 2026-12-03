@@ -83,6 +83,8 @@ class Visualisation:
 
         ax = sns.lineplot(data=months_hashmap, linewidth=1.5)
 
+        ax.set_title("User Registrations in the Past Year", fontsize=24, fontweight="bold")
+
         ax.yaxis.set_major_locator(ticker.MultipleLocator(5000))
         ax.xaxis.set_major_locator(ticker.MultipleLocator(1))
 
