@@ -2,6 +2,7 @@ import seaborn as sns
 import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
+import matplotlib.ticker as ticker
 
 
 class Visualisation:
@@ -66,4 +67,26 @@ class Visualisation:
 
         plt.pie(data, labels=labels, colors=colors, autopct="%.2f%%")
         plt.title("Verified Users")
+        plt.show()
+
+    def userRegistrationsGraph(self) -> None:
+        sns.set_theme(style="darkgrid")
+
+        months = self.df["Created At"].str.slice(5, 7).to_numpy()
+
+        months_hashmap = {0: 0, 1: 0}
+
+        for i in months:
+            clean_month = i.lstrip("0")
+
+            months_hashmap[clean_month] = months_hashmap.get(clean_month, 0) + 1
+
+        ax = sns.lineplot(data=months_hashmap, linewidth=1.5)
+
+        ax.yaxis.set_major_locator(ticker.MultipleLocator(5000))
+        ax.xaxis.set_major_locator(ticker.MultipleLocator(1))
+
+        plt.xlabel("Months")
+        plt.ylabel("Users")
+
         plt.show()
