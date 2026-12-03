@@ -49,3 +49,21 @@ class Visualisation:
         plt.yticks(np.arange(0, 23000, 1000))
 
         plt.show()
+
+    def verifiedGraph(self) -> None:
+        not_verified = 0
+        for i in self.df["Email Verified"]:
+            if i == False:
+                not_verified += 1
+
+        not_verified_per = round(not_verified / self.df["Email"].size * 100, 3)
+        verified_per = 100 - not_verified_per
+
+        data = [verified_per, not_verified_per]
+        labels = ["Verified", "Not Verified"]
+
+        colors = sns.color_palette('pastel')[0:2]
+
+        plt.pie(data, labels=labels, colors=colors, autopct="%.2f%%")
+        plt.title("Verified Users")
+        plt.show()
