@@ -7,6 +7,8 @@ wheels/
 *.egg-info
 .idea/
 
+.virtual_documents/
+
 # Jupyter
 .ipynb_checkpoints/
 src/.ipynb_checkpoints/
